@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#7AC142" />
+<title>pbay — buy anything with $PUMP</title>
+<meta name="description" content="pbay is a marketplace where everything is priced in $PUMP. Browse, bid, and buy from sellers around the world — pay in $PUMP." />
+<link rel="icon" type="image/png" href="public/logo.png" />
+<link rel="apple-touch-icon" href="public/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ============== Utility bar ============== -->
+<div class="util-bar">
+  <div class="container util-inner">
+    <div class="util-left">
+      <button class="link-btn" id="open-signin">Hi! <span class="link">Sign in</span> or <span class="link">register</span></button>
+      <a href="#deals">Daily Deals</a>
+      <a href="#sell">Sell</a>
+      <a href="#help">Help &amp; Contact</a>
+    </div>
+    <div class="util-right">
+      <a href="#watch">Watchlist <span class="caret">▾</span></a>
+      <a href="#account">My pbay <span class="caret">▾</span></a>
+      <a href="#notif" aria-label="Notifications" class="ico">🔔</a>
+      <a href="#cart" aria-label="Cart" class="ico cart-link">
+        <span class="cart-ico">🛒</span>
+        <span class="cart-count" id="cart-count">0</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ============== Main header / search ============== -->
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#top" aria-label="pbay">
+      <img src="public/logo.png" alt="pbay" class="brand-mark" />
+    </a>
+
+    <div class="search-wrap" role="search">
+      <button class="search-cat" aria-haspopup="listbox" id="search-cat">
+        <span>All Categories</span>
+        <span class="caret">▾</span>
+      </button>
+      <input type="search" class="search-input" id="search-input" placeholder="Search for anything…" aria-label="Search" />
+      <button class="search-btn" id="search-btn">Search</button>
+    </div>
+
+    <a class="adv-link" href="#advanced">Advanced</a>
+  </div>
+
+  <!-- Category strip -->
+  <nav class="cat-strip" aria-label="Categories">
+    <div class="container cat-inner">
+      <a href="#explore" class="cat-pill cat-strong">Explore</a>
+      <a href="#saved">Saved</a>
+      <a href="#electronics">Electronics</a>
+      <a href="#fashion">Fashion</a>
+      <a href="#home">Home &amp; Garden</a>
+      <a href="#sports">Sports</a>
+      <a href="#collect">Collectibles</a>
+      <a href="#crypto">Crypto Gear</a>
+      <a href="#vehicles">Vehicles</a>
+      <a href="#motors">Motors</a>
+      <a href="#deals">Deals</a>
+      <a href="#sell-link" class="cat-sell">Sell</a>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ============== Hero banner ============== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">Now live</p>
+        <h1>Shop the world.<br/><span class="accent">Pay in $PUMP.</span></h1>
+        <p class="hero-sub">
+          Millions of listings priced natively in $PUMP. Auctions, Buy It Now, and free shipping —
+          settled on-chain, no card needed.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#explore">Start shopping</a>
+          <a class="btn btn-ghost" href="#sell">Sell on pbay</a>
+        </div>
+        <div class="hero-trust">
+          <span><strong>Money-back</strong> guarantee</span>
+          <span><strong>On-chain</strong> settlement</span>
+          <span><strong>Buyer</strong> protection</span>
+        </div>
+      </div>
+
+      <aside class="hero-side" aria-label="PUMP ticker">
+        <div class="ticker-card">
+          <div class="tc-row">
+            <span class="tc-label">1 $PUMP</span>
+            <span class="tc-val" id="pump-usd">≈ $0.00482</span>
+          </div>
+          <div class="tc-row">
+            <span class="tc-label">24h</span>
+            <span class="tc-pos">+4.2%</span>
+          </div>
+          <div class="tc-spark" aria-hidden="true">
+            <svg viewBox="0 0 200 60" preserveAspectRatio="none">
+              <polyline fill="none" stroke="#2d8a1a" stroke-width="2"
+                points="0,42 14,38 28,40 42,34 56,30 70,33 84,26 98,28 112,22 126,18 140,21 154,16 168,12 182,15 200,8" />
+              <polyline fill="rgba(122,193,66,.18)" stroke="none"
+                points="0,42 14,38 28,40 42,34 56,30 70,33 84,26 98,28 112,22 126,18 140,21 154,16 168,12 182,15 200,8 200,60 0,60" />
+            </svg>
+          </div>
+          <p class="tc-note">All prices on pbay are quoted in $PUMP. USD equivalents shown for reference only.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============== Category tiles ============== -->
+  <section class="cat-tiles" aria-labelledby="cat-title">
+    <div class="container">
+      <h2 id="cat-title" class="section-title">Explore Categories</h2>
+      <div class="tile-grid" id="tile-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============== Daily deals carousel ============== -->
+  <section class="deals" id="deals" aria-labelledby="deals-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="deals-title" class="section-title">Daily Deals · settled in $PUMP</h2>
+        <a class="see-all" href="#">See all deals →</a>
+      </div>
+      <div class="deal-row" id="deal-row"></div>
+    </div>
+  </section>
+
+  <!-- ============== Listings grid ============== -->
+  <section class="listings" id="explore" aria-labelledby="listings-title">
+    <div class="container listings-layout">
+      <aside class="filters" aria-label="Filters">
+        <h3>Filter</h3>
+
+        <details open>
+          <summary>Category</summary>
+          <ul>
+            <li><label><input type="checkbox" checked /> All</label></li>
+            <li><label><input type="checkbox" /> Electronics</label></li>
+            <li><label><input type="checkbox" /> Fashion</label></li>
+            <li><label><input type="checkbox" /> Home</label></li>
+            <li><label><input type="checkbox" /> Collectibles</label></li>
+            <li><label><input type="checkbox" /> Crypto Gear</label></li>
+          </ul>
+        </details>
+
+        <details open>
+          <summary>Price ($PUMP)</summary>
+          <div class="price-range">
+            <input type="number" placeholder="Min" min="0" />
+            <span>–</span>
+            <input type="number" placeholder="Max" min="0" />
+          </div>
+          <ul class="quick-prices">
+            <li><label><input type="radio" name="price" /> Under 1k</label></li>
+            <li><label><input type="radio" name="price" /> 1k – 10k</label></li>
+            <li><label><input type="radio" name="price" /> 10k – 100k</label></li>
+            <li><label><input type="radio" name="price" /> 100k+</label></li>
+          </ul>
+        </details>
+
+        <details open>
+          <summary>Condition</summary>
+          <ul>
+            <li><label><input type="checkbox" /> New</label></li>
+            <li><label><input type="checkbox" /> Open Box</label></li>
+            <li><label><input type="checkbox" /> Used</label></li>
+            <li><label><input type="checkbox" /> For parts</label></li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Buying Format</summary>
+          <ul>
+            <li><label><input type="checkbox" /> Auction</label></li>
+            <li><label><input type="checkbox" /> Buy It Now</label></li>
+            <li><label><input type="checkbox" /> Accepts Offers</label></li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>Shipping</summary>
+          <ul>
+            <li><label><input type="checkbox" /> Free shipping</label></li>
+            <li><label><input type="checkbox" /> Local pickup</label></li>
+          </ul>
+        </details>
+      </aside>
+
+      <div class="listings-main">
+        <div class="listings-head">
+          <p class="result-count" id="result-count">Showing 12 results</p>
+          <div class="sort-wrap">
+            <label for="sort">Sort:</label>
+            <select id="sort">
+              <option>Best Match</option>
+              <option>Price: lowest first</option>
+              <option>Price: highest first</option>
+              <option>Ending soonest</option>
+              <option>Newly listed</option>
+            </select>
+            <div class="view-toggle" role="group" aria-label="View">
+              <button class="vt active" data-view="grid" title="Grid view">▦</button>
+              <button class="vt" data-view="list" title="List view">☰</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card-grid" id="listing-grid"></div>
+
+        <nav class="pager" aria-label="Pagination">
+          <button class="pg" disabled>‹ Prev</button>
+          <button class="pg active">1</button>
+          <button class="pg">2</button>
+          <button class="pg">3</button>
+          <button class="pg">4</button>
+          <span class="pg-ellipsis">…</span>
+          <button class="pg">12</button>
+          <button class="pg">Next ›</button>
+        </nav>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== Sell on pbay CTA ============== -->
+  <section class="sell-cta" id="sell">
+    <div class="container sell-grid">
+      <div>
+        <p class="hero-eyebrow alt">For sellers</p>
+        <h2>List anything. <span class="accent">Get paid in $PUMP.</span></h2>
+        <p class="muted">
+          Photos, title, price — done. Payouts settle straight to your Solana wallet
+          on every sale. No card processing, no chargebacks, no waiting on payouts.
+        </p>
+        <ul class="check-list">
+          <li>0% listing fees on your first 100 items</li>
+          <li>2% final-value fee — paid in $PUMP</li>
+          <li>Instant payouts, no holds</li>
+          <li>Buyer protection covered by the protocol</li>
+        </ul>
+        <a class="btn btn-primary" href="#">Start selling →</a>
+      </div>
+      <div class="sell-art" aria-hidden="true">
+        <div class="card sell-mini">
+          <div class="thumb"><img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&h=450&q=70" alt="" loading="lazy" /></div>
+          <div class="body">
+            <p class="title">Your listing</p>
+            <p class="price">12,500 <span class="pump">$PUMP</span></p>
+            <p class="muted small">~$60.25 · Free shipping</p>
+            <button class="btn btn-primary tiny">List it</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== Trust strip ============== -->
+  <section class="trust">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <h3>Buyer protection</h3>
+        <p>If your item doesn't arrive or doesn't match the listing, you're covered. Full refund in $PUMP, every time.</p>
+      </div>
+      <div class="trust-item">
+        <h3>On-chain settlement</h3>
+        <p>Payments move on Solana. Buyers escrow $PUMP at purchase, sellers receive it on delivery confirmation.</p>
+      </div>
+      <div class="trust-item">
+        <h3>Verified sellers</h3>
+        <p>Wallet-based reputation, public sale history, and dispute records. No catfish, no rugged stores.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============== Footer ============== -->
+<footer class="site-footer">
+  <div class="container foot-grid">
+    <div>
+      <p class="foot-title">Buy</p>
+      <a href="#">Registration</a>
+      <a href="#">Bidding &amp; buying help</a>
+      <a href="#">Stores</a>
+      <a href="#">pbay for Charity</a>
+      <a href="#">Charity Shop</a>
+      <a href="#">Seasonal Sales</a>
+      <a href="#">Gift Cards</a>
+    </div>
+    <div>
+      <p class="foot-title">Sell</p>
+      <a href="#">Start selling</a>
+      <a href="#">Learn to sell</a>
+      <a href="#">Affiliates</a>
+      <a href="#">Seller Center</a>
+    </div>
+    <div>
+      <p class="foot-title">pbay</p>
+      <a href="#">About pbay</a>
+      <a href="#">Announcements</a>
+      <a href="#">Community</a>
+      <a href="#">Security center</a>
+      <a href="#">Policies</a>
+      <a href="#">Newsroom</a>
+    </div>
+    <div>
+      <p class="foot-title">Help &amp; Contact</p>
+      <a href="#">Resolution Center</a>
+      <a href="#">Seller Help</a>
+      <a href="#">Contact us</a>
+      <a href="#">pbay Returns</a>
+    </div>
+    <div>
+      <p class="foot-title">Stay connected</p>
+      <a href="#">X / Twitter</a>
+      <a href="#">Discord</a>
+      <a href="#">Telegram</a>
+      <a href="#">Facebook</a>
+    </div>
+  </div>
+  <div class="container foot-bottom">
+    <p>© 2026 pbay Inc. All Rights Reserved. Prices shown in $PUMP. USD equivalents are estimates and may differ at checkout.</p>
+    <p class="foot-links">
+      <a href="#">Accessibility</a>
+      <a href="#">User Agreement</a>
+      <a href="#">Privacy</a>
+      <a href="#">Cookies</a>
+      <a href="#">Your Privacy Choices</a>
+      <a href="#">AdChoice</a>
+    </p>
+  </div>
+</footer>
+
+<!-- ============== Sign-in modal (mock) ============== -->
+<div class="modal" id="signin-modal" hidden role="dialog" aria-modal="true" aria-labelledby="signin-title">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card sm">
+    <button class="modal-x" data-close aria-label="Close">×</button>
+    <h2 id="signin-title">Hello</h2>
+    <p class="muted">Sign in to pbay — or connect a wallet to pay in $PUMP.</p>
+    <label class="field">
+      <span>Email or username</span>
+      <input type="text" placeholder="you@example.com" />
+    </label>
+    <button class="btn btn-primary full">Continue</button>
+    <p class="or-row"><span>or</span></p>
+    <button class="btn btn-ghost full" id="connect-wallet-2">Connect Solana wallet</button>
+    <p class="muted small center">New to pbay? <a href="#" class="link">Create account</a></p>
+  </div>
+</div>
+
+<!-- ============== Item detail modal ============== -->
+<div class="modal" id="item-modal" hidden role="dialog" aria-modal="true" aria-labelledby="im-title">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card item-modal">
+    <button class="modal-x" data-close aria-label="Close">×</button>
+    <div class="item-grid">
+      <div class="item-gallery">
+        <img id="im-img" src="" alt="" />
+      </div>
+      <div class="item-info">
+        <h2 id="im-title"></h2>
+        <p class="item-price" id="im-price"></p>
+        <p class="item-usd muted" id="im-usd"></p>
+        <ul class="item-meta">
+          <li><span>Condition</span><strong id="im-cond"></strong></li>
+          <li><span>Shipping</span><strong id="im-ship"></strong></li>
+          <li><span>Seller</span><strong id="im-seller"></strong></li>
+          <li><span>Feedback</span><strong id="im-rating"></strong></li>
+        </ul>
+        <div class="item-actions">
+          <button class="btn btn-primary" id="im-buy">Buy It Now</button>
+          <button class="btn btn-primary" id="im-bid" hidden>Place Bid</button>
+          <button class="btn btn-ghost" id="im-offer">Make Offer</button>
+          <button class="btn btn-ghost" id="im-watch">♡ Add to watchlist</button>
+        </div>
+        <p class="muted small item-note">Settled in $PUMP on-chain. Buyer protection covers undelivered or misrepresented items.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
